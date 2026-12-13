@@ -5,7 +5,7 @@ permalink: /backlog-hygiene/dpa
 
 # Data Processing Addendum: Backlog Hygiene for Jira
 
-**Effective date:** 26 November 2026  
+**Effective date:** 13 December 2026  
 **Provider:** MD DELOWAR H MUNNA (sole trader) trading as Coregent Digital Studio, ABN 43 843 909 626  
 **Contact:** privacy@coregent.com.au
 
@@ -132,7 +132,7 @@ If the incorporated clauses conflict with this DPA, the clauses prevail.
 ## Annex 2: Technical and organisational measures
 
 - **Platform:** the App runs only on Atlassian Forge: sandboxed runtime, no Provider servers, no outbound network access (no egress permissions declared in the App's manifest). The App is eligible for Atlassian's "Runs on Atlassian" programme.
-- **Least privilege:** scopes are limited to `read:jira-work`, `write:jira-work`, `storage:app` and `read:license:jira` (the site's approximate user count only, to set the usage limit).
+- **Least privilege:** scopes are limited to `read:jira-work`, `write:jira-work`, `storage:app`, `read:license:jira` (the site's approximate user count only, to set the usage limit) and `report:personal-data` (to learn when an administrator's account is closed and erase that account ID from stored decisions).
 - **Access control in the App:** sweeps, settings, approvals, rejections and deletion require Jira administrator permission, checked as the user on every request. The review queue shows a suggestion only if the viewer can browse every project involved.
 - **Human approval:** the App changes nothing in Jira until an administrator approves a suggestion.
 - **Data minimisation:** only selected projects are read; descriptions are shortened to 2,400 characters and comments to 400 in snapshots; only the last three comments are read; old sweeps are deleted automatically; the App does not deliberately log work item text.

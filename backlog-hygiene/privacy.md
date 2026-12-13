@@ -5,7 +5,7 @@ permalink: /backlog-hygiene/privacy
 
 # Privacy Policy: Backlog Hygiene for Jira
 
-**Effective date:** 26 November 2026  
+**Effective date:** 13 December 2026  
 **Vendor:** MD DELOWAR H MUNNA (sole trader) trading as Coregent Digital Studio, ABN 43 843 909 626, Unit 23, 5 Hely Street, Griffith ACT 2603, Australia ("we", "us")  
 **Contact:** privacy@coregent.com.au
 
@@ -88,6 +88,8 @@ Only after a Jira administrator approves a suggestion, the App, acting as the Ap
 
 The App processes personal data only to the extent that it appears in **work item text** written by your users (for example a name in a description or comment), and in the **Atlassian account IDs** of administrators who approve or reject suggestions.
 
+Once a week the App reports the administrator account IDs it stores to Atlassian's personal data reporting service, and erases the ones Atlassian reports as closed.
+
 | Activity | Your role | Our role |
 |---|---|---|
 | The App reading, storing and analysing your Jira work items (sections 3–6) | Controller | Processor, acting on your configuration and approvals, with Atlassian as our sub-processor |
@@ -124,6 +126,7 @@ The App relies on Atlassian Forge's security model. Its code runs in Atlassian's
 - `write:jira-work`
 - `storage:app`
 - `read:license:jira` (only the site's approximate number of users, used to set the App's usage limit)
+- `report:personal-data` (to learn from Atlassian when an administrator's account is closed, so the App can erase that account ID from its stored decisions)
 
 Actions that change Jira, run sweeps, change settings or delete App data require Jira administrator permission, checked on every request.
 
