@@ -5,7 +5,7 @@ permalink: /backlog-hygiene/dpa
 
 # Data Processing Addendum: Backlog Hygiene for Jira
 
-**Effective date:** 13 December 2026  
+**Effective date:** 25 December 2026  
 **Provider:** MD DELOWAR H MUNNA (sole trader) trading as Coregent Digital Studio, ABN 43 843 909 626  
 **Contact:** privacy@coregent.com.au
 
@@ -122,12 +122,12 @@ If the incorporated clauses conflict with this DPA, the clauses prevail.
 |---|---|
 | Subject matter | Finding likely duplicate, obsolete and stale Jira work items, and applying administrator-approved changes |
 | Duration | From installation until deletion under section 10 |
-| Nature and purpose | Reading work items in the projects the Customer selects; storing snapshots, AI summaries, judgements, suggestions and decisions; sending work item text to an AI model through Atlassian's Forge LLMs service to judge candidates; writing links, comments, labels and status changes to Jira after approval |
+| Nature and purpose | Reading work items in the projects the Customer selects; storing snapshots, AI summaries, judgements, suggestions and decisions; sending work item text to an AI model through Atlassian's Forge LLMs service to judge candidates; writing links, comments, labels and status changes to Jira after approval; merging label variants across work items, including closed ones, after approval, with a 7-day revert |
 | Categories of data subjects | Anyone named or described in work item text (Customer's employees, contractors, its own customers and end users); Jira administrators who approve or reject suggestions |
 | Categories of personal data | Personal data that users write into work item summaries, descriptions and the last three comments (for example names, contact details, user reports); Atlassian account IDs of administrators who decide suggestions, with the time of the decision. The App does not read user profiles, email addresses or attachments. |
 | Sensitive data | Not intended and excluded by the Agreement (section 3.4). Free text may still contain it if users write it there. |
 | Storage | Forge app storage (Key-Value Store) for the Customer's site installation, hosted by Atlassian |
-| Retention | Snapshots and suggestions: 4 most recent sweeps. Summaries, judgements, decisions, settings: until Delete app data or uninstall (+28 days). Usage counters: no personal data. |
+| Retention | Snapshots and suggestions: 4 most recent sweeps. Summaries, judgements, decisions, settings: until Delete app data or uninstall (+28 days). Label undo data: 8 days after the change. Usage counters: no personal data. |
 
 ## Annex 2: Technical and organisational measures
 

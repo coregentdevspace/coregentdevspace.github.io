@@ -21,6 +21,7 @@ You review each suggestion and approve or reject it. **Nothing changes in Jira u
 |---|---|
 | Open the **Backlog Hygiene** page and read the review queue | Anyone who can open the page in Jira |
 | **Run sweep now**, **Resume sweep**, **Approve**, **Reject**, change **Sweep settings** and **Close settings** | **Jira administrators** only |
+| See **Label clean-up (preview)**, **Merge**, **Revert** label groups | **Jira administrators** only |
 
 Changes approved in the queue are made by the app (shown as the app user in Jira history). The comment it adds says the change was approved.
 
@@ -103,11 +104,28 @@ or, where the resolution could be set:
 resolution in (Duplicate, "Won't Do") AND comment ~ "Backlog Hygiene"
 ```
 
-## 6. Weekly sweeps
+## 6. Label clean-up (preview)
+
+Labels drift: `payments` and `payment`, `iOS` and `ios`, `front-end` and `frontend`. Filters and boards that use one spelling miss the work items that carry another. Each sweep also lists the labels used in the swept projects and groups the ones that are the same label written differently.
+
+**What counts as the same label.** Only spelling variants: a different case (`iOS`, `ios`), a different separator or none (`front-end`, `front_end`, `frontend`) and a plural (`payment`, `payments`). Labels that differ by a number (`sprint-12`, `sprint-13`) or by a prefix (`team-a-api`, `team-b-api`) are never grouped. No AI is used for labels.
+
+**Reviewing a group.** Open the **Label clean-up (preview)** section on the Backlog Hygiene page (Jira administrators only). Each group shows its labels with how many work items carry each one. The label to keep is in bold; pick another from the list if you prefer it. Then:
+- **Merge**: on every work item in the swept projects that carries one of the other labels, open or closed, the app adds the label you kept and removes the others. It uses Jira's bulk edit with notifications off, so watchers aren't emailed.
+- **Looks right**: records that the group is correct without changing anything in Jira. You can still merge it later.
+- **Reject**: the group is wrong. The same group isn't suggested again in later sweeps; a group with a different set of labels can be.
+
+**Undo.** **Revert** is shown on a merged group for 7 days. It puts the original labels back on the work items the merge changed. After 7 days, or after **Delete app data**, a merge can no longer be reverted.
+
+**Limits.** A single merge changes at most 5,000 work items. A bigger group stops before changing anything and says so.
+
+**Turning it on or off.** Under **Sweep settings**, tick or clear **Suggest label clean-ups (preview): find labels that mean the same thing**, then **Save sweep settings**. It is on for sites that installed the app after label clean-up was released (25 December 2026). On sites that installed it earlier it starts off, so nothing new appears until an administrator turns it on.
+
+## 7. Weekly sweeps
 
 With **Run the sweep automatically every week** on, the app checks once a day and runs a sweep on your **Weekly run day (UTC)**. If a sweep already ran in the last 6 days, or one is still running, it waits. Turn it off to sweep only when you select **Run sweep now**.
 
-## 7. FAQ
+## 8. FAQ
 
 **Does it use our Rovo credits?**
 No. The app uses AI through Atlassian's Forge platform, and the vendor pays for that usage.
@@ -130,6 +148,6 @@ Open items in the selected projects, plus done items updated in the last 12 mont
 **Can I undo an approval?**
 Not with one click. Reopen the item in Jira, and remove the link and the `hygiene-*` label if they were added. The app's comment records what it did.
 
-## 8. Support
+## 9. Support
 
 Email support@coregent.com.au: include your Jira site URL and, if relevant, the time of the sweep or the item keys.

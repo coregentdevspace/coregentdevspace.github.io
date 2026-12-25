@@ -5,7 +5,7 @@ permalink: /backlog-hygiene/privacy
 
 # Privacy Policy: Backlog Hygiene for Jira
 
-**Effective date:** 13 December 2026  
+**Effective date:** 25 December 2026  
 **Vendor:** MD DELOWAR H MUNNA (sole trader) trading as Coregent Digital Studio, ABN 43 843 909 626, Unit 23, 5 Hely Street, Griffith ACT 2603, Australia ("we", "us")  
 **Contact:** privacy@coregent.com.au
 
@@ -31,6 +31,8 @@ In the Jira projects that a Jira administrator selects in the App's settings, th
 - the list of projects the App can access, to offer project selection;
 - the site's approximate number of users, to set the App's AI usage limit for your price band (a single number, not personal data).
 
+When an administrator approves or reverts a label clean-up, the App also reads the key and labels of every work item in the selected projects that carries the labels involved, whatever its status or age.
+
 The App also checks whether the person using its page is a Jira administrator, and which projects they can browse, using Jira's permission checks for that person.
 
 The App does not read user profiles, email addresses, attachments, or work items in projects that are not selected.
@@ -48,7 +50,9 @@ The App stores data in **Forge app storage**, which Atlassian hosts as part of t
 | A short AI-generated summary of each work item, cached until the item changes | To find duplicates worded differently without re-processing unchanged items | Until an administrator deletes App data, or the App is uninstalled |
 | Cached judgements for pairs or items whose content hasn't changed | To keep weekly sweeps fast and low-cost | Until an administrator deletes App data, or the App is uninstalled |
 | Approve/reject decisions, with the Atlassian account ID of the administrator who made them and the time | To apply approved changes, hide rejected suggestions, and show who decided | Until an administrator deletes App data, or the App is uninstalled |
-| Settings (projects, thresholds, run day, close settings) | To run as configured | Until an administrator deletes App data, or the App is uninstalled |
+| Label clean-up results of a sweep (label names and how often each is used, suggested groups) | To show label suggestions | The 4 most recent sweeps |
+| Undo data for an applied label clean-up (work item keys and the labels changed) | To let an administrator revert it | 8 days after the change, or earlier when reverted or when App data is deleted |
+| Settings (projects, thresholds, run day, close settings, whether label clean-up is on) | To run as configured | Until an administrator deletes App data, or the App is uninstalled |
 | The site's approximate user count (one number) | To apply the AI usage limit for your price band | Refreshed at each sweep; deleted with App data, then read again at the next sweep |
 | AI usage counters (number of AI requests, tokens and cost per month, and during a trial; no work item content and no personal data) | To enforce the App's AI usage limits | Kept after "Delete app data" so the limits keep working; deleted with the rest of the storage after uninstall |
 | A record that App data was deleted (time and number of records) | To show the deletion status and keep usage limits working | As for the usage counters |
@@ -59,6 +63,7 @@ The App stores data in **Forge app storage**, which Atlassian hosts as part of t
 - It runs a second check about 15 minutes later, to remove anything written by a step that was already running.
 - Sweeps, approvals and settings changes are paused until it finishes, normally within about 20 minutes.
 - Only the usage counters and the deletion record above are kept.
+- After deletion, label clean-ups can no longer be reverted.
 
 It does not remove:
 - changes the App already made in Jira with an administrator's approval (links, comments, labels, status changes), which are part of your Jira data and can be edited or removed in Jira;
@@ -82,7 +87,8 @@ Only after a Jira administrator approves a suggestion, the App, acting as the Ap
 - create an issue link ("duplicates" or "relates to");
 - add a comment explaining the change, including details carried over from a duplicate;
 - add a label (`hygiene-duplicate`, `hygiene-obsolete` or `hygiene-stale`) when the workflow cannot set a resolution;
-- move the work item to a Done status, with the configured resolution where the workflow allows it.
+- move the work item to a Done status, with the configured resolution where the workflow allows it;
+- for label clean-up, after an administrator approves a group of labels: add the chosen label and remove the other labels in the group on every work item in the selected projects that carries them, including closed work items, without sending Jira notifications. An administrator can revert the change within 7 days.
 
 ## 7. Personal data and our role
 
@@ -134,6 +140,7 @@ Actions that change Jira, run sweeps, change settings or delete App data require
 
 - A Jira administrator can choose which projects the App sweeps, stop weekly sweeps, reject any suggestion, and uninstall the App at any time.
 - A Jira administrator can delete the App's stored data at any time (section 4).
+- A Jira administrator can turn label clean-up off in the App's settings, and revert an applied label clean-up within 7 days.
 - A site administrator can turn off log sharing in Atlassian Administration.
 - To ask about this policy, access or correction of information we hold, or deletion, contact privacy@coregent.com.au.
 
